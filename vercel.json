@@ -1,0 +1,23 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "bodywise-radar-backend/main.py",
+            "use": "@vercel/python"
+        },
+        {
+            "src": "bodywise-radar-frontend/package.json",
+            "use": "@vercel/next"
+        }
+    ],
+    "rewrites": [
+        {
+            "source": "/api/(.*)",
+            "destination": "/bodywise-radar-backend/main.py"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/bodywise-radar-frontend/$1"
+        }
+    ]
+}
