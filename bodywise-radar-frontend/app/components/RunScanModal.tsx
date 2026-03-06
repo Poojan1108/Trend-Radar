@@ -16,11 +16,13 @@ const FUN_FACTS = [
 ];
 
 type ModalPhase = "confirm" | "scanning" | "complete" | "error";
+type ScanMode = "quick" | "full";
 
-export default function RunScanModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+export default function RunScanModal({ isOpen, onClose, onScanComplete }: { isOpen: boolean; onClose: () => void; onScanComplete?: () => void }) {
     const [status, setStatus] = useState<ScanStatus | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [phase, setPhase] = useState<ModalPhase>("confirm");
+    const [scanMode, setScanMode] = useState<ScanMode>("quick");
     const pollRef = useRef<NodeJS.Timeout | null>(null);
 
     // Reset state when modal opens
@@ -39,7 +41,7 @@ export default function RunScanModal({ isOpen, onClose }: { isOpen: boolean; onC
         try {
             setPhase("scanning");
             setError(null);
-            const res = await api.startScan();
+            const res = await api.startScan(scanMode);
             if (res.status === "already_running") {
                 // Another scan is running, just start polling to follow it
                 startPolling();
@@ -69,10 +71,14 @@ export default function RunScanModal({ isOpen, onClose }: { isOpen: boolean; onC
 
     function handleClose() {
         if (pollRef.current) clearInterval(pollRef.current);
+        const wasComplete = phase === "complete";
         setPhase("confirm");
         setStatus(null);
         setError(null);
         onClose();
+        if (wasComplete && onScanComplete) {
+            onScanComplete();
+        }
     }
 
     if (!isOpen) return null;
@@ -94,11 +100,43 @@ export default function RunScanModal({ isOpen, onClose }: { isOpen: boolean; onC
                                 <span className="material-symbols-outlined text-[var(--color-primary)] text-[32px]">radar</span>
                             </div>
                             <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white">
-                                Run Full Scan
+                                Run Scan
                             </h1>
                             <p className="text-slate-400 max-w-lg mx-auto">
-                                This will scrape Google Trends, Reddit communities, and re-score all keywords. The process typically takes 3–5 minutes.
+                                Choose a scan mode below. Quick Scan is perfect for demos.
                             </p>
+                        </div>
+
+                        {/* Scan Mode Toggle */}
+                        <div className="w-full max-w-md flex gap-3">
+                            <button
+                                onClick={() => setScanMode("quick")}
+                                className={`flex-1 p-4 rounded-xl border text-left transition-all ${
+                                    scanMode === "quick"
+                                        ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 shadow-[0_0_15px_rgba(11,191,94,0.15)]"
+                                        : "border-white/10 bg-white/5 hover:bg-white/10"
+                                }`}
+                            >
+                                <div className="flex items-center gap-2 mb-1">
+                                    <span className="material-symbols-outlined text-[var(--color-primary)] text-[20px]">bolt</span>
+                                    <span className="text-sm font-bold text-white">Quick Scan</span>
+                                </div>
+                                <p className="text-xs text-slate-400">~15 keywords, finishes in 1-2 min. Great for demos.</p>
+                            </button>
+                            <button
+                                onClick={() => setScanMode("full")}
+                                className={`flex-1 p-4 rounded-xl border text-left transition-all ${
+                                    scanMode === "full"
+                                        ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 shadow-[0_0_15px_rgba(11,191,94,0.15)]"
+                                        : "border-white/10 bg-white/5 hover:bg-white/10"
+                                }`}
+                            >
+                                <div className="flex items-center gap-2 mb-1">
+                                    <span className="material-symbols-outlined text-[var(--color-primary)] text-[20px]">full_coverage</span>
+                                    <span className="text-sm font-bold text-white">Full Scan</span>
+                                </div>
+                                <p className="text-xs text-slate-400">All 160 keywords, takes 6-8 min. Complete analysis.</p>
+                            </button>
                         </div>
 
                         {/* Pipeline preview */}
@@ -127,8 +165,8 @@ export default function RunScanModal({ isOpen, onClose }: { isOpen: boolean; onC
                                 onClick={startScan}
                                 className="px-6 py-2.5 bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-background-dark rounded-xl text-sm font-bold transition-colors flex items-center gap-2"
                             >
-                                <span className="material-symbols-outlined text-[18px]">play_arrow</span>
-                                Start Scan
+                                <span className="material-symbols-outlined text-[18px]">{scanMode === "quick" ? "bolt" : "play_arrow"}</span>
+                                {scanMode === "quick" ? "Start Quick Scan" : "Start Full Scan"}
                             </button>
                         </div>
                     </>

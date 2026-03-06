@@ -83,6 +83,14 @@ export default function Database() {
             }
         }
         fetchTrends();
+
+        const onFocus = () => fetchTrends();
+        window.addEventListener("focus", onFocus);
+        window.addEventListener("scan-complete", onFocus);
+        return () => {
+            window.removeEventListener("focus", onFocus);
+            window.removeEventListener("scan-complete", onFocus);
+        };
     }, []);
 
     const filtered = useMemo(() => {

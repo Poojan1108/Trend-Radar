@@ -5,12 +5,39 @@ import { useParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { api, TrendDetail } from '../../lib/api';
 
+function briefToHtml(md: string): string {
+    return md
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/^### (.+)$/gm, '<h3 class="text-lg font-bold mt-5 mb-2 text-[var(--color-primary)]">$1</h3>')
+        .replace(/^## (.+)$/gm, '<h2 class="text-xl font-black mt-6 mb-3 text-white">$1</h2>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/^- (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
+        .replace(/(<li[^>]*>.*<\/li>\n?)+/g, '<ul class="my-2 space-y-1">$&</ul>')
+        .replace(/\n{2,}/g, '<br/><br/>')
+        .replace(/\n/g, '<br/>');
+}
+
 export default function TrendDetailPage() {
     const params = useParams();
     const slug = params.id as string;
     const [trend, setTrend] = useState<TrendDetail | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [brief, setBrief] = useState<string | null>(null);
+    const [briefLoading, setBriefLoading] = useState(false);
+
+    async function handleGenerateBrief() {
+        if (!slug) return;
+        setBriefLoading(true);
+        try {
+            const data = await api.generateBrief(slug);
+            setBrief(data.brief);
+        } catch {
+            setBrief("Failed to generate brief. Please try again.");
+        } finally {
+            setBriefLoading(false);
+        }
+    }
 
     useEffect(() => {
         async function fetchTrend() {
@@ -202,6 +229,50 @@ export default function TrendDetailPage() {
                         </div>
                     </div>
                 </div>
+            </div>
+
+            {/* AI Brief Generator */}
+            <div className="mt-8 rounded-xl border border-[var(--color-primary)]/20 bg-white/5 dark:bg-background-dark/80 backdrop-blur-xl p-8 shadow-xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-48 h-48 bg-[var(--color-primary)]/5 blur-[80px] rounded-full pointer-events-none"></div>
+                <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="h-10 w-10 flex items-center justify-center rounded-full bg-[var(--color-primary)]/20 text-[var(--color-primary)] border border-[var(--color-primary)]/30">
+                            <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
+                        </div>
+                        <div>
+                            <h2 className="text-2xl font-bold">AI Strategy Brief</h2>
+                            <p className="text-sm text-slate-400">GPT-4o powered market intelligence</p>
+                        </div>
+                    </div>
+                    <button
+                        onClick={handleGenerateBrief}
+                        disabled={briefLoading}
+                        className="flex cursor-pointer items-center gap-2 rounded-lg h-10 px-6 bg-[var(--color-primary)] text-black font-bold text-sm hover:bg-[var(--color-primary)]/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(11,191,94,0.3)]"
+                    >
+                        {briefLoading ? (
+                            <>
+                                <span className="material-symbols-outlined animate-spin text-[18px]">sync</span>
+                                Generating...
+                            </>
+                        ) : (
+                            <>
+                                <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
+                                {brief ? "Regenerate Brief" : "Generate Brief"}
+                            </>
+                        )}
+                    </button>
+                </div>
+                {brief && (
+                    <div className="prose prose-sm dark:prose-invert max-w-none bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-700/50 p-6 leading-relaxed"
+                        dangerouslySetInnerHTML={{ __html: briefToHtml(brief) }}
+                    />
+                )}
+                {!brief && !briefLoading && (
+                    <div className="text-center py-8 text-slate-400">
+                        <span className="material-symbols-outlined text-[40px] mb-2 block opacity-40">description</span>
+                        <p className="text-sm">Click &quot;Generate Brief&quot; to create an AI-powered product opportunity analysis</p>
+                    </div>
+                )}
             </div>
         </>
     );

@@ -14,26 +14,38 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        setLoading(true);
-        const [statsData, trendsData] = await Promise.all([
-          api.getStats(),
-          api.getTrends(5),
-        ]);
-        setStats(statsData);
-        setTrends(trendsData);
-        setError(null);
-      } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : "Failed to connect to backend";
-        setError(msg);
-        console.error("Dashboard fetch error:", err);
-      } finally {
-        setLoading(false);
-      }
+  async function fetchData() {
+    try {
+      setLoading(true);
+      const [statsData, trendsData] = await Promise.all([
+        api.getStats(),
+        api.getTrends(5),
+      ]);
+      setStats(statsData);
+      setTrends(trendsData);
+      setError(null);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to connect to backend";
+      setError(msg);
+      console.error("Dashboard fetch error:", err);
+    } finally {
+      setLoading(false);
     }
+  }
+
+  useEffect(() => {
     fetchData();
+
+    // Re-fetch when tab regains focus (user navigated away and back)
+    const onFocus = () => fetchData();
+    window.addEventListener("focus", onFocus);
+    // Also listen for scan-complete events from other pages
+    window.addEventListener("scan-complete", onFocus);
+
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("scan-complete", onFocus);
+    };
   }, []);
 
   return (
@@ -77,6 +89,9 @@ export default function Home() {
           <p className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             {loading ? "..." : stats?.total_keywords ?? 0}
           </p>
+          {stats && stats.total_ranked > 0 && stats.total_ranked !== stats.total_keywords && (
+            <p className="text-xs text-slate-400 mt-1">{stats.total_ranked} ranked</p>
+          )}
         </div>
 
         <div className="bg-white dark:bg-background-dark/60 backdrop-blur-sm border border-slate-200 dark:border-[var(--color-primary)]/10 rounded-2xl p-6 shadow-sm dark:shadow-none hover:border-[var(--color-primary)]/30 transition-colors group">
@@ -209,7 +224,14 @@ export default function Home() {
         </div>
       </section>
 
-      <RunScanModal isOpen={isModalOpen} onClose={() => { setIsModalOpen(false); router.refresh(); }} />
+      <RunScanModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onScanComplete={() => {
+          fetchData();
+          window.dispatchEvent(new Event("scan-complete"));
+        }}
+      />
     </>
   );
 }

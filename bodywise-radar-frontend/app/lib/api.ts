@@ -31,9 +31,11 @@ export interface TrendDetail extends TrendItem {
 
 export interface DashboardStats {
     total_keywords: number;
+    total_ranked: number;
     active_breakouts: number;
     avg_velocity: number;
     reddit_mentions_30d: number;
+    last_scan_at: string | null;
 }
 
 export interface KeywordItem {
@@ -51,6 +53,14 @@ export interface ScanStatus {
     started_at: string | null;
     completed_at: string | null;
     error: boolean;
+}
+
+export interface Weights {
+    velocity: number;
+    acceleration: number;
+    consistency: number;
+    reddit: number;
+    baseline: number;
 }
 
 // === FETCH HELPERS ===
@@ -95,8 +105,26 @@ export const api = {
         }),
 
     // Scan
-    startScan: () =>
-        apiFetch<{ status: string; message: string }>("/api/scan", { method: "POST" }),
+    startScan: (mode: "quick" | "full" = "full") =>
+        apiFetch<{ status: string; message: string }>("/api/scan", {
+            method: "POST",
+            body: JSON.stringify({ mode }),
+        }),
 
     getScanStatus: () => apiFetch<ScanStatus>("/api/scan/status"),
+
+    // Weights
+    getWeights: () => apiFetch<Weights>("/api/weights"),
+
+    saveWeights: (weights: Weights) =>
+        apiFetch<{ status: string; weights: Weights }>("/api/weights", {
+            method: "POST",
+            body: JSON.stringify(weights),
+        }),
+
+    // AI Brief
+    generateBrief: (slug: string) =>
+        apiFetch<{ brief: string; keyword: string }>(`/api/trends/${slug}/brief`, {
+            method: "POST",
+        }),
 };

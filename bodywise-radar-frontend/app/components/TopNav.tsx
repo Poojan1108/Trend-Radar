@@ -17,6 +17,15 @@ export default function TopNav() {
         api.getTrends().then(setAllTrends).catch(() => {});
     }, []);
 
+    // Re-fetch search index when a scan completes
+    useEffect(() => {
+        function onScanComplete() {
+            api.getTrends().then(setAllTrends).catch(() => {});
+        }
+        window.addEventListener("scan-complete", onScanComplete);
+        return () => window.removeEventListener("scan-complete", onScanComplete);
+    }, []);
+
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
             if (searchRef.current && !searchRef.current.contains(e.target as Node)) {

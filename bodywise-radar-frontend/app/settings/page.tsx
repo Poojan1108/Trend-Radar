@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { api, KeywordItem } from '../lib/api';
+import { api, KeywordItem, Weights } from '../lib/api';
 
 const DEFAULT_WEIGHTS = {
     velocity: 40,
@@ -26,9 +26,12 @@ export default function Settings() {
     const [newBucket, setNewBucket] = useState("Uncategorized");
     const [searchTerm, setSearchTerm] = useState("");
     const [weights, setWeights] = useState(DEFAULT_WEIGHTS);
+    const [weightsSaved, setWeightsSaved] = useState(false);
+    const [weightsSaving, setWeightsSaving] = useState(false);
 
     useEffect(() => {
         fetchKeywords();
+        api.getWeights().then((w) => setWeights(w)).catch(() => {});
     }, []);
 
     async function fetchKeywords() {
@@ -64,10 +67,25 @@ export default function Settings() {
 
     function handleWeightChange(key: keyof typeof DEFAULT_WEIGHTS, value: number) {
         setWeights(prev => ({ ...prev, [key]: value }));
+        setWeightsSaved(false);
+    }
+
+    async function handleSaveWeights() {
+        if (totalWeight !== 100) return;
+        setWeightsSaving(true);
+        try {
+            await api.saveWeights(weights as Weights);
+            setWeightsSaved(true);
+        } catch (err: unknown) {
+            alert(err instanceof Error ? err.message : "Failed to save weights");
+        } finally {
+            setWeightsSaving(false);
+        }
     }
 
     function resetWeights() {
         setWeights(DEFAULT_WEIGHTS);
+        setWeightsSaved(false);
     }
 
     const totalWeight = Object.values(weights).reduce((a, b) => a + b, 0);
@@ -175,8 +193,8 @@ export default function Settings() {
                             <p className="text-slate-400 text-sm py-4">Loading keywords...</p>
                         ) : (
                             <div className="flex flex-wrap gap-2">
-                                {filteredKeywords.map((kw) => (
-                                    <span key={kw.keyword} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm">
+                                {filteredKeywords.map((kw, idx) => (
+                                    <span key={`${kw.keyword}-${idx}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm">
                                         {kw.keyword}
                                         <button
                                             onClick={() => handleDeleteKeyword(kw.keyword)}
@@ -250,11 +268,25 @@ export default function Settings() {
 
                         <div className="flex gap-3 mt-6">
                             <button
+                                onClick={handleSaveWeights}
+                                disabled={totalWeight !== 100 || weightsSaving}
+                                className="px-4 py-2 bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-background-dark rounded-lg text-sm font-bold transition-colors flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                            >
+                                <span className="material-symbols-outlined text-sm">{weightsSaving ? "sync" : "save"}</span>
+                                {weightsSaving ? "Saving..." : "Apply Weights"}
+                            </button>
+                            <button
                                 onClick={resetWeights}
                                 className="px-4 py-2 text-sm text-slate-400 hover:text-white border border-white/10 rounded-lg hover:bg-white/5 transition-colors"
                             >
                                 Reset to Defaults
                             </button>
+                            {weightsSaved && (
+                                <span className="text-[var(--color-primary)] text-sm self-center flex items-center gap-1">
+                                    <span className="material-symbols-outlined text-[16px]">check_circle</span>
+                                    Saved! Run a scan to recalculate scores.
+                                </span>
+                            )}
                             {totalWeight !== 100 && (
                                 <span className="text-red-400 text-sm self-center flex items-center gap-1">
                                     <span className="material-symbols-outlined text-[16px]">warning</span>
