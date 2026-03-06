@@ -1,0 +1,161 @@
+Bucket,keyword,Reason
+Skin Concerns,acne marks,common skincare concern
+Skin Concerns,dark spots,pigmentation search
+Skin Concerns,uneven skin tone,common beauty concern
+Skin Concerns,dull skin,skincare routine search
+Skin Concerns,oily face,common Indian skin type
+Skin Concerns,dry skin patches,winter skincare
+Skin Concerns,open pores,popular YouTube topic
+Skin Concerns,tanning removal,India climate issue
+Skin Concerns,sun damage,sunscreen awareness
+Skin Concerns,pimple scars,acne aftermath search
+Skin Concerns,blackheads removal,DIY skincare search
+Skin Concerns,whiteheads treatment,skincare routine
+Skin Concerns,sensitive skin,product compatibility
+Skin Concerns,redness on face,irritation concern
+Skin Concerns,pigmentation on face,hyperpigmentation query
+Skin Concerns,melasma patches,pregnancy skin issue
+Skin Concerns,rough skin texture,exfoliation concern
+Skin Concerns,face dullness,beauty routine
+Skin Concerns,stubborn acne,dermatology content
+Skin Concerns,hormonal acne,rising skincare trend
+Hair Concerns,hair fall,extremely common India search
+Hair Concerns,hair thinning,hair loss query
+Hair Concerns,dandruff flakes,scalp issue
+Hair Concerns,itchy scalp,scalp irritation
+Hair Concerns,oily scalp,humidity problem
+Hair Concerns,dry scalp,winter issue
+Hair Concerns,frizzy hair,humidity hair concern
+Hair Concerns,split ends,hair damage
+Hair Concerns,premature greying,common Indian concern
+Hair Concerns,hair breakage,styling damage
+Hair Concerns,scalp buildup,shampoo routine topic
+Hair Concerns,slow hair growth,growth concern
+Hair Concerns,hair density loss,thinning issue
+Hair Concerns,receding hairline,hairline search
+Hair Concerns,postpartum hair fall,pregnancy hair issue
+Hair Concerns,damaged hair,hair repair searches
+Hair Concerns,scalp acne,scalp skincare topic
+Hair Concerns,brittle hair,nutrition related
+Hair Concerns,hair volume loss,volume search
+Hair Concerns,weak hair roots,ayurvedic hair topic
+Body Concerns,body acne,body skincare concern
+Body Concerns,back acne,gym related issue
+Body Concerns,strawberry legs,viral skincare topic
+Body Concerns,dark underarms,pigmentation issue
+Body Concerns,body pigmentation,body tone concern
+Body Concerns,underarm odor,hygiene concern
+Body Concerns,sweat smell,summer issue
+Body Concerns,keratosis pilaris,body skincare trend
+Body Concerns,rough elbows,DIY skincare
+Body Concerns,dark knees,pigmentation query
+Body Concerns,ingrown hair,shaving issue
+Body Concerns,chest acne,body acne search
+Body Concerns,body tanning,summer skin issue
+Body Concerns,stretch marks,weight pregnancy issue
+Body Concerns,body dryness,winter bodycare
+Body Concerns,itchy skin body,dermatology query
+Body Concerns,razor bumps,shaving irritation
+Body Concerns,body odor control,hygiene product search
+Body Concerns,sweat rash,heat issue
+Body Concerns,uneven body tone,bodycare concern
+Hormonal Concerns,hormonal imbalance,women wellness topic
+Hormonal Concerns,pcos symptoms,high search volume
+Hormonal Concerns,pcos weight gain,common PCOS concern
+Hormonal Concerns,irregular periods,menstrual concern
+Hormonal Concerns,period cramps,PMS issue
+Hormonal Concerns,mood swings period,PMS search
+Hormonal Concerns,hormonal acne,skincare crossover
+Hormonal Concerns,bloating before period,PMS issue
+Hormonal Concerns,fatigue during period,menstrual health
+Hormonal Concerns,period delay,cycle concern
+Hormonal Concerns,missed period,pregnancy concern
+Hormonal Concerns,heavy periods,menstrual health
+Hormonal Concerns,pms symptoms,women health
+Hormonal Concerns,hormone balance,wellness marketing
+Hormonal Concerns,estrogen imbalance,hormone search
+Hormonal Concerns,pcos hair fall,hormone hair concern
+Hormonal Concerns,menstrual health,women wellness
+Hormonal Concerns,pcos diet,lifestyle search
+Hormonal Concerns,hormone belly fat,fitness crossover
+Hormonal Concerns,cycle tracking,app trend
+Skincare Ingredients,niacinamide serum,very popular ingredient
+Skincare Ingredients,hyaluronic acid,hydration trend
+Skincare Ingredients,retinol serum,anti aging trend
+Skincare Ingredients,vitamin c serum,brightening trend
+Skincare Ingredients,salicylic acid,acne treatment
+Skincare Ingredients,glycolic acid,exfoliation ingredient
+Skincare Ingredients,lactic acid,gentle exfoliant
+Skincare Ingredients,azelaic acid,acne pigmentation
+Skincare Ingredients,ceramide cream,barrier repair trend
+Skincare Ingredients,snail mucin,k beauty trend
+Skincare Ingredients,kojic acid,pigmentation product
+Skincare Ingredients,alpha arbutin,dark spot treatment
+Skincare Ingredients,centella asiatica,soothing ingredient
+Skincare Ingredients,green tea extract,antioxidant skincare
+Skincare Ingredients,peptide serum,anti aging trend
+Skincare Ingredients,tranexamic acid,pigmentation treatment
+Skincare Ingredients,licorice extract,ayurvedic skincare
+Skincare Ingredients,rose water toner,traditional skincare
+Skincare Ingredients,charcoal mask,pore cleansing
+Skincare Ingredients,clay mask,oily skin routine
+Hair Ingredients,onion hair oil,India viral trend
+Hair Ingredients,rosemary oil hair,hair growth trend
+Hair Ingredients,castor oil hair,traditional remedy
+Hair Ingredients,argan oil hair,nourishment trend
+Hair Ingredients,coconut oil hair,common remedy
+Hair Ingredients,bhringraj oil,ayurvedic haircare
+Hair Ingredients,amla hair oil,traditional haircare
+Hair Ingredients,hibiscus hair mask,natural haircare
+Hair Ingredients,tea tree oil scalp,dandruff treatment
+Hair Ingredients,keratin shampoo,smoothing haircare
+Hair Ingredients,biotin shampoo,hair fall product
+Hair Ingredients,caffeine shampoo,hair growth topic
+Hair Ingredients,rice water hair,viral DIY trend
+Hair Ingredients,aloe vera hair,natural remedy
+Hair Ingredients,scalp serum,scalp care trend
+Hair Ingredients,hair growth serum,haircare demand
+Hair Ingredients,protein hair mask,hair strengthening
+Hair Ingredients,hair repair mask,damaged hair repair
+Hair Ingredients,anti dandruff serum,scalp treatment
+Hair Ingredients,volumizing shampoo,volume search
+Supplements,biotin gummies,beauty supplement
+Supplements,collagen powder,skin supplement
+Supplements,collagen gummies,beauty trend
+Supplements,multivitamin women,wellness product
+Supplements,iron supplements women,anemia concern
+Supplements,omega 3 capsules,nutrition trend
+Supplements,vitamin d tablets,deficiency search
+Supplements,magnesium glycinate,sleep stress trend
+Supplements,probiotic capsules,gut health
+Supplements,hair vitamins,beauty supplement
+Supplements,skin supplements,beauty wellness
+Supplements,hormone balance supplement,women wellness
+Supplements,pcos supplements,pcos health
+Supplements,anti acne supplements,skin wellness
+Supplements,gut health gummies,digestive health
+Supplements,fiber supplements,digestion trend
+Supplements,adaptogen supplements,stress wellness
+Supplements,ashwagandha capsules,ayurvedic supplement
+Supplements,zinc supplements,immunity supplement
+Supplements,beauty gummies,influencer trend
+Routine Trends,glass skin,k beauty trend
+Routine Trends,skin cycling,dermatology trend
+Routine Trends,korean skincare routine,viral routine
+Routine Trends,minimalist skincare,skincare trend
+Routine Trends,10 step skincare,influencer trend
+Routine Trends,barrier repair routine,dermatology topic
+Routine Trends,slugging skincare,viral skincare routine
+Routine Trends,double cleansing,k beauty method
+Routine Trends,morning skincare routine,youtube search
+Routine Trends,night skincare routine,skincare habit
+Routine Trends,scalp care routine,haircare trend
+Routine Trends,hair oiling routine,traditional habit
+Routine Trends,skin fasting,skincare experiment
+Routine Trends,glow skin routine,influencer trend
+Routine Trends,acne routine,dermatology advice
+Routine Trends,pore care routine,skincare concern
+Routine Trends,hair spa routine,salon trend
+Routine Trends,korean hair care,viral beauty trend
+Routine Trends,self care routine,wellness trend
+Routine Trends,sunday reset routine,lifestyle trend

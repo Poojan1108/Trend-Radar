@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trend Radar Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec80",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102219",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .table-container {
+            container-type: inline-size;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col selection:bg-primary/30">
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-primary/20">
+<div class="max-w-[1400px] mx-auto px-8 h-16 flex items-center justify-between gap-8">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-xl tracking-tight" href="#">
+<span class="material-symbols-outlined text-primary text-[28px]">radar</span>
+                Trend Radar
+            </a>
+<div class="hidden md:flex items-center gap-1">
+<a class="px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-primary/10 text-slate-900 dark:text-primary transition-colors" href="#">
+                    Dashboard
+                </a>
+<a class="px-3 py-2 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">
+                    Keywords
+                </a>
+<a class="px-3 py-2 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">
+                    Settings
+                </a>
+</div>
+</div>
+<div class="flex-1 max-w-xl flex justify-center">
+<div class="relative group w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-slate-100 dark:bg-background-dark/50 border border-transparent dark:border-primary/20 rounded-xl pl-10 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm" placeholder="Search global trends..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-slate-500 dark:text-slate-400 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-primary/10 hover:text-slate-900 dark:hover:text-primary transition-colors relative" title="Notifications">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="w-9 h-9 rounded-full bg-slate-200 dark:bg-primary/20 flex items-center justify-center text-slate-700 dark:text-primary font-bold overflow-hidden border border-slate-300 dark:border-primary/30" title="Profile">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="flex-1 p-8 max-w-[1400px] mx-auto w-full">
+<header class="flex justify-between items-end mb-10">
+<div>
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white mb-2">Market Overview</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base">Real-time market opportunities &amp; sentiment analysis</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-white dark:bg-background-dark/50 border border-slate-200 dark:border-primary/20 text-slate-700 dark:text-slate-300 px-4 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-primary/10 transition-colors flex items-center gap-2 shadow-sm dark:shadow-none">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="text-sm font-medium">Last 7 Days</span>
+</button>
+<button class="bg-primary text-background-dark px-5 py-2.5 rounded-xl hover:bg-primary/90 transition-colors flex items-center gap-2 font-bold shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="text-sm">New Alert</span>
+</button>
+</div>
+</header>
+<section class="bento-grid mb-10">
+<div class="bg-white dark:bg-background-dark/60 backdrop-blur-sm border border-slate-200 dark:border-primary/10 rounded-2xl p-6 shadow-sm dark:shadow-none hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-primary/10 flex items-center justify-center text-slate-600 dark:text-primary">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<span class="flex items-center text-emerald-600 dark:text-primary text-sm font-bold bg-emerald-50 dark:bg-primary/10 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+                        +5.2%
+                    </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Total Keywords Tracked</p>
+<p class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">1,245</p>
+</div>
+<div class="bg-white dark:bg-background-dark/60 backdrop-blur-sm border border-slate-200 dark:border-primary/10 rounded-2xl p-6 shadow-sm dark:shadow-none hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-primary/10 flex items-center justify-center text-slate-600 dark:text-primary">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<span class="flex items-center text-emerald-600 dark:text-primary text-sm font-bold bg-emerald-50 dark:bg-primary/10 px-2 py-1 rounded-lg shadow-[0_0_10px_rgba(19,236,128,0.2)] dark:shadow-[0_0_10px_rgba(19,236,128,0.2)]">
+<span class="material-symbols-outlined text-[16px] mr-1">arrow_upward</span>
+                        +12.4%
+                    </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Avg. Velocity</p>
+<p class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">+12.4%</p>
+</div>
+<div class="bg-white dark:bg-background-dark/60 backdrop-blur-sm border border-slate-200 dark:border-primary/10 rounded-2xl p-6 shadow-sm dark:shadow-none hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-primary/10 flex items-center justify-center text-slate-600 dark:text-primary">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<span class="flex items-center text-red-600 dark:text-red-400 text-sm font-bold bg-red-50 dark:bg-red-400/10 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_down</span>
+                        -2.4%
+                    </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Active Threads</p>
+<p class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">840</p>
+</div>
+<div class="bg-white dark:bg-background-dark/60 backdrop-blur-sm border border-slate-200 dark:border-primary/10 rounded-2xl p-6 shadow-sm dark:shadow-none hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-primary/10 flex items-center justify-center text-slate-600 dark:text-primary">
+<span class="material-symbols-outlined">bar_chart</span>
+</div>
+<span class="flex items-center text-emerald-600 dark:text-primary text-sm font-bold bg-emerald-50 dark:bg-primary/10 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px] mr-1">arrow_upward</span>
+                        +8.7%
+                    </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Top Keyword Vol.</p>
+<p class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">45K</p>
+</div>
+</section>
+<section class="bg-white dark:bg-background-dark/60 border border-slate-200 dark:border-primary/20 rounded-2xl overflow-hidden shadow-sm dark:shadow-none">
+<div class="p-6 border-b border-slate-200 dark:border-primary/20 flex justify-between items-center bg-slate-50/50 dark:bg-transparent">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_fire_department</span>
+                    Trending Keywords
+                </h2>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-primary/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-primary/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto table-container">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-primary/10 bg-slate-50/50 dark:bg-background-dark/40">
+<th class="px-6 py-4 font-semibold w-[25%]">Keyword</th>
+<th class="px-6 py-4 font-semibold w-[15%]">Velocity</th>
+<th class="px-6 py-4 font-semibold w-[15%]">Sentiment</th>
+<th class="px-6 py-4 font-semibold w-[15%]">Volume</th>
+<th class="px-6 py-4 font-semibold w-[20%]">Opportunity</th>
+<th class="px-6 py-4 font-semibold text-right w-[10%]">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-primary/5 text-sm">
+<tr class="group hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium text-slate-900 dark:text-white flex items-center gap-2 relative">
+                                    Hair Fall Solution
+                                    <span class="flex h-2 w-2 rounded-full bg-primary/20 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<div class="absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none">
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-medium uppercase tracking-wider">Top Reddit Thread</p>
+<p class="text-sm text-slate-700 dark:text-slate-300 italic">"What's the best hair fall solution that actually worked for you? Tired of gimmicks..."</p>
+<div class="mt-2 flex items-center gap-2 text-xs text-primary">
+<span class="material-symbols-outlined text-[14px]">thumb_up</span>
+                                            85% Positive Feedback
+                                        </div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-900 dark:text-white font-semibold">85</span>
+<span class="material-symbols-outlined text-primary text-[16px] shadow-[0_0_8px_rgba(19,236,128,0.4)] rounded-full">arrow_upward</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 dark:bg-primary/10 text-emerald-700 dark:text-primary border border-emerald-200 dark:border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-primary"></span>
+                                    Positive
+                                </span>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 font-medium">1,200</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full h-1.5 bg-slate-100 dark:bg-primary/10 rounded-full overflow-hidden max-w-[100px]">
+<div class="h-full bg-primary rounded-full" style="width: 90%"></div>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">90</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="View Details">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium text-slate-900 dark:text-white relative">
+                                    Acne Scars Treatment
+<div class="absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none">
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-medium uppercase tracking-wider">Top Reddit Thread</p>
+<p class="text-sm text-slate-700 dark:text-slate-300 italic">"Microneedling vs. Chemical Peels for severe acne scars - my 6 month progress..."</p>
+<div class="mt-2 flex items-center gap-2 text-xs text-amber-500">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+                                            Neutral Sentiment
+                                        </div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-900 dark:text-white font-semibold">78</span>
+<span class="material-symbols-outlined text-primary text-[16px]">arrow_upward</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    Neutral
+                                </span>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 font-medium">850</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full h-1.5 bg-slate-100 dark:bg-primary/10 rounded-full overflow-hidden max-w-[100px]">
+<div class="h-full bg-primary/80 rounded-full" style="width: 82%"></div>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">82</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="View Details">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium text-slate-900 dark:text-white relative">
+                                    PCOS Diet Plan
+<div class="absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none">
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-medium uppercase tracking-wider">Top Reddit Thread</p>
+<p class="text-sm text-slate-700 dark:text-slate-300 italic">"Simple PCOS friendly meals that don't take hours to prep?"</p>
+<div class="mt-2 flex items-center gap-2 text-xs text-primary">
+<span class="material-symbols-outlined text-[14px]">thumb_up</span>
+                                            High Engagement
+                                        </div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-900 dark:text-white font-semibold">72</span>
+<span class="material-symbols-outlined text-primary text-[16px]">arrow_upward</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 dark:bg-primary/10 text-emerald-700 dark:text-primary border border-emerald-200 dark:border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-primary"></span>
+                                    Positive
+                                </span>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 font-medium">920</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full h-1.5 bg-slate-100 dark:bg-primary/10 rounded-full overflow-hidden max-w-[100px]">
+<div class="h-full bg-primary/70 rounded-full" style="width: 78%"></div>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">78</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="View Details">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium text-slate-900 dark:text-white relative">
+                                    Dandruff Remedies
+<div class="absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none">
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-medium uppercase tracking-wider">Top Reddit Thread</p>
+<p class="text-sm text-slate-700 dark:text-slate-300 italic">"Warning about [Brand] anti-dandruff shampoo - ruined my scalp."</p>
+<div class="mt-2 flex items-center gap-2 text-xs text-red-500">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                            Negative Sentiment Spike
+                                        </div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-900 dark:text-white font-semibold">60</span>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[16px]">horizontal_rule</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-red-50 dark:bg-red-400/10 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-400/20">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400"></span>
+                                    Negative
+                                </span>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 font-medium">500</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full h-1.5 bg-slate-100 dark:bg-primary/10 rounded-full overflow-hidden max-w-[100px]">
+<div class="h-full bg-slate-400 dark:bg-slate-500 rounded-full" style="width: 68%"></div>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">68</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="View Details">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium text-slate-900 dark:text-white relative">
+                                    Collagen Peptides
+                                </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-900 dark:text-white font-semibold">52</span>
+<span class="material-symbols-outlined text-red-400 text-[16px]">arrow_downward</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 dark:bg-primary/10 text-emerald-700 dark:text-primary border border-emerald-200 dark:border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-primary"></span>
+                                    Positive
+                                </span>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 font-medium">420</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full h-1.5 bg-slate-100 dark:bg-primary/10 rounded-full overflow-hidden max-w-[100px]">
+<div class="h-full bg-primary/50 rounded-full" style="width: 60%"></div>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">60</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="View Details">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-primary/20 bg-slate-50/50 dark:bg-transparent flex justify-center">
+<button class="text-sm font-medium text-slate-600 dark:text-primary hover:text-slate-900 dark:hover:text-primary/80 transition-colors flex items-center gap-1">
+                    View All 1,245 Keywords
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+</body></html>

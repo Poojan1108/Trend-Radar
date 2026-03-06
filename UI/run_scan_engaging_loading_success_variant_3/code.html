@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Run Scan - Be Bodywise Trend Radar</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec80",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102219",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-primary/20 px-10 py-4 glass-card sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-size: 28px;">radar</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Be Bodywise Trend Radar</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-primary" href="#">Run Scan</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+<button class="flex items-center justify-center rounded-lg h-10 px-5 bg-primary text-slate-900 text-sm font-bold hover:bg-primary/90 transition-colors shadow-[0_0_15px_rgba(19,236,128,0.3)]">
+<span class="material-symbols-outlined mr-2 text-sm">add</span>
+<span>New Scan</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-primary/30" data-alt="User profile picture placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1DhwODnTYf4BusqMeLGQxDpQjXjYu1UNeErobLBx-v_dsT75pvONeZ2VFikJod7RGVxNrWw4utYJvRneRkRSFK7qm-3jtpNoMZjV3a_L-FWRYV_-MkQL63WU49N-nKMLIzuDUxhwPxnnU1FcAkqwuNd9JeGXQnxP_YM1V7MnctTTpclY9lRzbvk5E1YsTrCF7Div3-MUZQAjTsOa9NxgxkCLPy1xkQh7U1l0wt337sF96n75-GJjjEPnolICwsM2rPDvM2veWNSk");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center justify-center p-8 max-w-5xl mx-auto w-full gap-8 relative">
+<!-- Header Section -->
+<div class="w-full text-center space-y-4 mb-8">
+<h1 class="text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-400">Scanning the Horizon...</h1>
+<p class="text-lg text-slate-400 max-w-2xl mx-auto">Our Python bots are currently scraping and analyzing data across the web to identify the next big health trend.</p>
+</div>
+<!-- Main Scanning Interface -->
+<div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+<!-- Checklist & Progress -->
+<div class="glass-card rounded-xl p-8 space-y-8 flex flex-col relative overflow-hidden shadow-2xl shadow-primary/5">
+<!-- Decorative glow -->
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+<div>
+<div class="flex justify-between items-end mb-4">
+<h3 class="text-xl font-bold">Analysis Progress</h3>
+<span class="text-primary font-bold text-2xl">45%</span>
+</div>
+<div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-emerald-500 to-primary w-[45%] rounded-full shadow-[0_0_10px_rgba(19,236,128,0.5)]"></div>
+</div>
+<p class="text-sm text-slate-400 mt-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm animate-spin">sync</span>
+                        Processing step 2 of 3...
+                    </p>
+</div>
+<div class="space-y-6">
+<!-- Step 1 Complete -->
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0 border border-primary/50 shadow-[0_0_15px_rgba(19,236,128,0.2)]">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg text-slate-200">Google Search Trends</h4>
+<p class="text-sm text-slate-400">Querying API for top keywords...</p>
+</div>
+</div>
+<!-- Step 2 In Progress -->
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-emerald-400 shrink-0 border border-emerald-500/50 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
+<span class="material-symbols-outlined animate-pulse">forum</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg text-white">Reddit Community Insights</h4>
+<p class="text-sm text-primary animate-pulse">Scraping r/skincareaddiction, r/supplements...</p>
+</div>
+</div>
+<!-- Step 3 Pending -->
+<div class="flex items-center gap-4 group opacity-50">
+<div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 shrink-0 border border-slate-700">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg text-slate-300">AI Opportunity Scoring</h4>
+<p class="text-sm text-slate-500">Awaiting data aggregation...</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Engaging Carousel (Fun Facts) -->
+<div class="flex flex-col gap-6 h-full">
+<h3 class="text-lg font-medium text-slate-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+                    While you wait...
+                </h3>
+<div class="grid grid-rows-3 gap-4 flex-1">
+<!-- Fact 1 -->
+<div class="glass-card rounded-lg p-5 flex gap-4 items-center hover:bg-white/10 transition-colors cursor-default">
+<div class="w-16 h-16 rounded bg-slate-800 flex-shrink-0 bg-cover bg-center border border-slate-700" data-alt="Abstract colorful gradient pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtL7BWHZ2oFob-2Z7RpOBzqYJEsxrMqX2IqRkZTFfyn5b-T7HLWl4zLsYLzrKbUxyVe7woTvOgOHD8CpOaB-BqUeNbxtQOKn67lx-0k1Vvdc8Dm5m6fK4gy1XsLLH_PE9WtZUQPAeYo6x6tRK2sEvYVFl_mxQy9Y2dSHibrI4WLIyBIUD_JlBLP1HhWE7JhrQwO_QNpmThBAQERRXZ-TGG1PPg_6ezh3SFBMn6HH5f8f1y2X5RN6uOL-QpsAFAyv0L1eC3C9LDgZ8");'></div>
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-primary mb-1 block">Trending Ingredient</span>
+<p class="text-sm text-slate-200">Searches for <strong class="text-white">"magnesium glycinate for sleep"</strong> increased by 80% last week.</p>
+</div>
+</div>
+<!-- Fact 2 -->
+<div class="glass-card rounded-lg p-5 flex gap-4 items-center hover:bg-white/10 transition-colors cursor-default relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent pointer-events-none"></div>
+<div class="w-16 h-16 rounded bg-slate-800 flex-shrink-0 bg-cover bg-center border border-slate-700" data-alt="Abstract green glowing orb" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEFbwdz75zks41tyd50cyp25Za2tl9ao2row6pAU9w8A-miY1eYFuduTcaGP7WD_FfI_1loUQwoaVeFA0Rb43uhSftTTl-NYuvVs8xnM-SiNwmhOtiIvf7V_qIjChpSUC3sVsBnqZnZ86pVSxS5MYeqBSTX8iGYmPSkLzeFcSQta23hf7sscpqWjqdIyABtfirkVv9PiMz3vNpC6SBbTiHCLf9rFroj-zbX1Zz0abRSfLxlqQ9G_ZPQx64DvCkeFqNbdhHRA-_skI");'></div>
+<div class="relative z-10">
+<span class="text-xs font-bold uppercase tracking-wider text-primary mb-1 block">Market Insight</span>
+<p class="text-sm text-slate-200">Vegan collagen alternatives are showing a <strong class="text-white">200% growth</strong> in search volume YoY.</p>
+</div>
+</div>
+<!-- Fact 3 -->
+<div class="glass-card rounded-lg p-5 flex gap-4 items-center hover:bg-white/10 transition-colors cursor-default">
+<div class="w-16 h-16 rounded bg-slate-800 flex-shrink-0 bg-cover bg-center border border-slate-700" data-alt="Abstract dynamic wave pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCsNdzdP-InaSeJm3DzmmgvGs4Rh22FvK7NLOaXkxOOwgtTmJBolc0PnTJmMdUG9miM2deIp18lHrIUwOVLaENGPyh9f3AP1Q15fjzFHed9cvgF4z0EeZ1oWAoswdfz-7DbZMykUYVG-iEG0NDiVs98WSf2sRDA9I8RC7qi1-5S6Oow1BAYmRKgnTz4lAVIZUgAZUnMLxzfQSw0Uyf8RGHTY3VJ05b7_IedhIokM5Raoj2XEXoSBus9Yy4SCO6N5Uvl-c1V-xbCR0E");'></div>
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-primary mb-1 block">Daily Habit Shift</span>
+<p class="text-sm text-slate-200">Interest in <strong class="text-white">"electrolytes for daily use"</strong> (not just post-workout) is up 150% this month.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Cancel Action -->
+<div class="mt-4">
+<button class="text-sm text-slate-500 hover:text-slate-300 flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span> Cancel Scan
+             </button>
+</div>
+</main>
+</body></html>

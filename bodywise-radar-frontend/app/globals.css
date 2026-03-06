@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/container-queries';
+
+@theme {
+  --color-primary: #0bbf5e;
+  --color-background-light: #f6f8f7;
+  --color-background-dark: #102219;
+
+  --font-display: 'Inter', sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: #f6f8f7;
+    --foreground: #0f172a;
+  }
+
+  .dark {
+    --background: #102219;
+    --foreground: #f8fafc;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-display);
+}
+
+/* Custom Scrollbar for sleek look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(11, 191, 94, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 191, 94, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 191, 94, 0.4);
+}
